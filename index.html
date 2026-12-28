@@ -1,102 +1,159 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project Hub </title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#C0C0C0">
+  <meta name="description" content="Explore Veera Arun V's software projects across full-stack development, AI, VR, robotics, and web experiments.">
+  <title>Projects | Veera Arun V</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Crimson+Text:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-  <header>
-    <div class="headerContainer">
-      <h1>Veeraarun V</h1>
-      <h3>Aspiring Full Stack Web Developer</h3>
-      <p>
-        Collection of full stack web development projects built for learning
-        and interviews.
-      </p>
-    </div>
+  <a class="skip-link" href="#projects">Skip to projects</a>
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Main navigation">
+      <a class="brand" href="https://veeraarun.github.io/Portfolio/" aria-label="Veera portfolio home"><span class="brand-mark">V.</span><span>veera<span class="brand-muted">/work</span></span></a>
+      <div class="nav-links"><a href="https://veeraarun.github.io/Portfolio/">Portfolio ↗</a><a href="https://github.com/Veeraarun" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a class="nav-contact" href="mailto:veeraarun690@gmail.com">Let's talk ↗</a></div>
+    </nav>
   </header>
 
-  <nav class="navigation filters" role="tablist" aria-label="Project categories">
-    <button class="filter-btn active" data-filter="all" aria-pressed="true">
-      All
-    </button>
-    <button class="filter-btn" data-filter="javascript" aria-pressed="false">
-      JavaScript
-    </button>
-    <button class="filter-btn" data-filter="Others" aria-pressed="false">
-      Others
-    </button>
-  </nav>
+  <main>
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> THE WORKBENCH / PROJECT ARCHIVE</p>
+        <h1>Ideas into<br><span class="accent">working things.</span></h1>
+        <p class="hero-description">A collection of projects, experiments, and builds across software development — from full-stack applications and AI prototypes to immersive experiences and the small projects that built my foundations.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a><a class="button button-ghost" href="https://github.com/Veeraarun" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div>
+        <div class="hero-meta"><span>VEERA ARUN V</span><span class="meta-divider"></span><span>BUILD · LEARN · ITERATE</span></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-grid"></div>
+        <div class="workbench-card"><span class="terminal-top"><i></i><i></i><i></i><b>project-index.js</b></span><div class="terminal-code"><span>const</span> work = [<br><em>  "full-stack",</em><br><em>  "AI + automation",</em><br><em>  "VR + experiments"</em><br>];<br><span>keepBuilding</span>(work);<b class="cursor">_</b></div></div>
+        <div class="floating-card code-card"><span class="code-dot"></span> 15+ PROJECTS & EXPERIMENTS</div>
+        <div class="floating-card role-card">✳ &nbsp; Curiosity → Code</div>
+        <div class="visual-caption">A living archive of what I'm learning.</div>
+      </div>
+    </section>
 
-  <main class="hub">
-    <h2>Projects</h2>
-    <p id="numOfProjects">number of projects</p>
+    <section class="quick-facts section-wrap" aria-label="Project collection highlights">
+      <div><strong id="totalCount">15+</strong><span>Projects & experiments</span></div>
+      <div><strong>05</strong><span>Core categories</span></div>
+      <div><strong>2023—26</strong><span>Building since</span></div>
+      <div><strong>∞</strong><span>More to explore</span></div>
+    </section>
 
-    <section class="projectsHub">
+    <section class="section-wrap section-block" id="projects">
+      <div class="section-heading"><div><p class="eyebrow">THE COLLECTION / 01</p><h2>Selected <span class="accent">work.</span></h2></div><p class="section-note">Search by name or technology, or filter by the kind of problem I explored.</p></div>
+      <div class="toolbar">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="projectSearch" type="search" placeholder="Search projects or technologies…" autocomplete="off" aria-label="Search projects"></label>
+        <div class="filter-list" role="group" aria-label="Filter projects by category">
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All work</button>
+          <button class="filter-btn" type="button" data-filter="full-stack" aria-pressed="false">Full-stack</button>
+          <button class="filter-btn" type="button" data-filter="ai" aria-pressed="false">AI / Data</button>
+          <button class="filter-btn" type="button" data-filter="immersive" aria-pressed="false">VR / Web3</button>
+          <button class="filter-btn" type="button" data-filter="frontend" aria-pressed="false">Frontend</button>
+          <button class="filter-btn" type="button" data-filter="experiments" aria-pressed="false">Experiments</button>
+        </div>
+      </div>
+      <div class="results-line"><p id="numOfProjects" aria-live="polite">Showing all projects</p><button id="clearSearch" class="clear-search" type="button" hidden>Clear search ×</button></div>
 
-      <article class="projectsContainer project-item" data-category="Javascript">
-        <h3>VISION-X</h3>
-        <p>
-          Built a virtual reality prototype for mental health therapy, selected as finalist at IncepTrix Hackathon 2025, Jain University, Bangalore.
-        </p>
-        <ul>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-        </ul>
-        <button class="demoBtn" onclick="window.open('https://veeraarun.github.io/Vision-X/')">Live Demo</button>
-        <button onclick="window.open('https://github.com/Veeraarun/Vision-X')">View Code</button>
-      </article>
+      <div class="project-grid" id="projects-grid">
+        <article class="project-card project-featured project-item" data-category="immersive" data-search="vision-x vision x virtual reality mental wellness therapy a-frame webvr javascript hackathon">
+          <div class="project-art art-vision"><span class="art-kicker">01 / IMMERSIVE WELLNESS</span><span class="art-symbol">V<span>×</span></span><span class="art-caption">VIRTUAL REALITY · GUIDED SUPPORT</span></div>
+          <div class="project-info"><div class="project-topline"><span>VR + WELLNESS</span><span class="project-status">HACKATHON FINALIST</span></div><h3>VISION-X</h3><p>A virtual-reality mental wellness therapy prototype designed around immersive environments and guided support experiences.</p><div class="tag-row"><span>A-Frame</span><span>WebVR</span><span>JavaScript</span></div><div class="project-links"><a href="https://veeraarun.github.io/Vision-X/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Veeraarun/Vision-X" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div>
+        </article>
 
-      <article class="projectsContainer project-item" data-category="javascript">
-        <h3>SHIELD-X</h3>
-        <p>
-          Social Media Threat Finder — Developed a prototype that detects & flags harmful or abusive social media content using AI-based analysis.
-        </p>
-        <ul>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-        </ul>
-        <button class="demoBtn" onclick="window.open('https://veeraarun.github.io/Shield-X/')">Live Demo</button>
-        <button onclick="window.open('https://github.com/Veeraarun/Shield-X')">View Code</button>
-      </article>
+        <article class="project-card project-item" data-category="ai" data-search="shield-x social media threat monitor harmful content ai python fastapi javascript">
+          <div class="project-art art-shield"><span class="art-kicker">02 / DIGITAL SAFETY</span><span class="shield-symbol">⌑</span><span class="art-caption">DETECT · ANALYSE · FLAG</span></div>
+          <div class="project-info"><div class="project-topline"><span>AI + SAFETY</span><span class="project-status">PROTOTYPE</span></div><h3>SHIELD-X</h3><p>A social-media threat-monitoring prototype that analyses content and flags potentially harmful or abusive text.</p><div class="tag-row"><span>Python</span><span>FastAPI</span><span>JavaScript</span></div><div class="project-links"><a href="https://veeraarun.github.io/Shield-X/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Veeraarun/Shield-X" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div>
+        </article>
 
-      <article class="projectsContainer project-item" data-category="Others">
-        <h3>To-Do List</h3>
-        <p>
-          A ToDo List web app built with HTML, CSS, and JavaScript that lets users add, view, and delete tasks with name, date, and time.
-        </p>
-        <ul>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-        </ul>
-        <button class="demoBtn" onclick="window.open('https://veeraarun.github.io/My-Task-ToDo/')">Live Demo</button>
-        <button onclick="window.open('https://github.com/Veeraarun/My-Task-ToDo')">View Code</button>
-      </article>
+        <article class="project-card project-item" data-category="ai" data-search="disha digital indian standards heuristic assistant procurement analysis semantic matching react fastapi python">
+          <div class="project-art art-disha"><span class="art-kicker">03 / PROCUREMENT INTELLIGENCE</span><span class="art-word">DISHA</span><span class="art-caption">REQUIREMENTS → STANDARDS</span></div>
+          <div class="project-info"><div class="project-topline"><span>AI + PROCUREMENT</span><span class="project-status">PROJECT</span></div><h3>DISHA</h3><p>A digital standards heuristic assistant for procurement analysis, connecting requirement extraction with relevant standards discovery.</p><div class="tag-row"><span>React</span><span>FastAPI</span><span>Python</span><span>PostgreSQL</span></div><div class="project-links"><a href="https://github.com/Veeraarun/DISHA" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
 
+        <article class="project-card project-item" data-category="ai" data-search="ekos warehouse robot autonomous mission planner random forest regression cp-sat fastapi react vite optimization">
+          <div class="project-art art-ekos"><span class="art-kicker">04 / ROBOTICS + OPERATIONS</span><div class="route-art"><i></i><i></i><i></i><b>→</b></div><span class="art-word">EKOS</span><span class="art-caption">PREDICT · OPTIMIZE · EXECUTE</span></div>
+          <div class="project-info"><div class="project-topline"><span>ROBOTICS + ML</span><span class="project-status">PROJECT</span></div><h3>EKOS</h3><p>An autonomous warehouse mission planner combining demand prediction with constraint-based task optimization for robot operations.</p><div class="tag-row"><span>FastAPI</span><span>React + Vite</span><span>Random Forest</span><span>CP-SAT</span></div><div class="project-links"><a href="https://github.com/Veeraarun" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="full-stack" data-search="habitflow habit tracker pwa react vite offline persistence reminders streaks statistics">
+          <div class="project-art art-habit"><span class="art-kicker">05 / PERSONAL PRODUCTIVITY</span><span class="habit-rings">◉</span><span class="art-word">HABITFLOW</span><span class="art-caption">SMALL STEPS · CONSISTENT PROGRESS</span></div>
+          <div class="project-info"><div class="project-topline"><span>FULL-STACK / PWA</span><span class="project-status">PROJECT</span></div><h3>HABITFLOW</h3><p>A habit-tracking PWA focused on daily routines, progress streaks, statistics, reminders, and offline-friendly use.</p><div class="tag-row"><span>React</span><span>Vite</span><span>PWA</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/Veeraarun/HabitFlow" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="full-stack" data-search="minify ai compressor file compression media optimization">
+          <div class="project-art art-minify"><span class="art-kicker">06 / OPTIMIZATION</span><span class="minify-mark">M<span>↓</span></span><span class="art-caption">LESS WEIGHT · MORE EFFICIENCY</span></div>
+          <div class="project-info"><div class="project-topline"><span>AI + COMPRESSION</span><span class="project-status">PROJECT</span></div><h3>MINIFY</h3><p>An AI-assisted compression project exploring ways to reduce file size while keeping the user workflow straightforward.</p><div class="tag-row"><span>AI</span><span>Compression</span><span>Web app</span></div><div class="project-links"><a href="https://github.com/Veeraarun/Minify" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="full-stack" data-search="hirex smart placement management student company matching skill gap">
+          <div class="project-art art-hirex"><span class="art-kicker">07 / CAREER TECHNOLOGY</span><span class="art-word">HIRE<span>X</span></span><span class="art-caption">TALENT · SKILLS · OPPORTUNITY</span></div>
+          <div class="project-info"><div class="project-topline"><span>PLACEMENT MANAGEMENT</span><span class="project-status">CONCEPT</span></div><h3>HIREX</h3><p>A smart placement-management concept exploring student–company matching, skill-gap insights, and role-based experiences.</p><div class="tag-row"><span>React</span><span>Web app</span><span>Product concept</span></div><div class="project-links"><a href="https://river-cloudy-63509765.figma.site" target="_blank" rel="noopener noreferrer">Preview ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="immersive" data-search="vaultverse collector dao collectibles andromeda ado web3 blockchain">
+          <div class="project-art art-vault"><span class="art-kicker">08 / COLLECTOR ECONOMY</span><span class="vault-mark">◇</span><span class="art-word">VAULTVERSE</span><span class="art-caption">COLLECT · TOKENIZE · GOVERN</span></div>
+          <div class="project-info"><div class="project-topline"><span>BLOCKCHAIN + WEB3</span><span class="project-status">CONCEPT</span></div><h3>VAULTVERSE</h3><p>A collector-focused DAO concept exploring digital collectibles and community ownership using Andromeda ADOs.</p><div class="tag-row"><span>Andromeda</span><span>ADO</span><span>Web3</span></div><div class="project-links"><a href="https://github.com/Veeraarun" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="immersive" data-search="vision-x jain vr mental health therapy cardboard aframe prototype">
+          <div class="project-art art-vrjain"><span class="art-kicker">09 / VR PROTOTYPE</span><span class="vr-mark">360°</span><span class="art-caption">IMMERSIVE ENVIRONMENT EXPERIMENT</span></div>
+          <div class="project-info"><div class="project-topline"><span>VIRTUAL REALITY</span><span class="project-status">PROTOTYPE</span></div><h3>VISION-X JAIN</h3><p>An earlier VR therapy prototype exploring immersive spaces and a mobile-friendly experience for Google Cardboard-style viewing.</p><div class="tag-row"><span>A-Frame</span><span>WebVR</span><span>VR</span></div><div class="project-links"><a href="https://github.com/Veeraarun/Vision-X-Jain" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="full-stack" data-search="certificate generator automated certificates excel pdf email hackathon">
+          <div class="project-art art-certificate"><span class="art-kicker">10 / WORKFLOW AUTOMATION</span><span class="cert-mark">CERT<span>✓</span></span><span class="art-caption">SHEET → CERTIFICATE → DELIVERY</span></div>
+          <div class="project-info"><div class="project-topline"><span>AUTOMATION</span><span class="project-status">HACKATHON PROJECT</span></div><h3>CERTIFICATE GENERATOR</h3><p>An automated certificate-generation workflow built around spreadsheet input, PDF output, and optional email delivery.</p><div class="tag-row"><span>Python</span><span>Excel</span><span>PDF</span><span>Automation</span></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="ai" data-search="orca project AI machine learning">
+          <div class="project-art art-orca"><span class="art-kicker">11 / EXPLORATION</span><span class="art-word">ORCA</span><span class="art-caption">RESEARCH · BUILD · ITERATE</span></div>
+          <div class="project-info"><div class="project-topline"><span>EXPERIMENT</span><span class="project-status">EXPLORATION</span></div><h3>ORCA</h3><p>A project exploration from my development portfolio. Details and implementation notes will be added as the project is documented.</p><div class="tag-row"><span>Project exploration</span></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="full-stack" data-search="vinsync project application">
+          <div class="project-art art-vinsync"><span class="art-kicker">12 / APPLICATION BUILD</span><span class="art-word">Vin<span>Sync</span></span><span class="art-caption">DESIGNING A CONNECTED WORKFLOW</span></div>
+          <div class="project-info"><div class="project-topline"><span>APPLICATION</span><span class="project-status">EXPERIMENT</span></div><h3>VINSYNC</h3><p>A software project in my wider project collection. Further feature details will be added once the implementation is documented.</p><div class="tag-row"><span>Application development</span></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="frontend" data-search="amazon project javascript ecommerce cart product">
+          <div class="project-art art-amazon"><span class="art-kicker">13 / E-COMMERCE PRACTICE</span><span class="art-word">a<span>›</span></span><span class="art-caption">PRODUCTS · CART · INTERACTION</span></div>
+          <div class="project-info"><div class="project-topline"><span>JAVASCRIPT</span><span class="project-status">LEARNING PROJECT</span></div><h3>AMAZON PROJECT JS</h3><p>An e-commerce frontend practice project focused on product interactions and shopping-cart behaviour using JavaScript.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/Veeraarun/amazon-project-js" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="frontend" data-search="my task todo to-do list task date time javascript">
+          <div class="project-art art-todo"><span class="art-kicker">14 / EVERYDAY PRODUCTIVITY</span><span class="todo-mark">✓</span><span class="art-caption">ADD · ORGANIZE · COMPLETE</span></div>
+          <div class="project-info"><div class="project-topline"><span>JAVASCRIPT</span><span class="project-status">LEARNING PROJECT</span></div><h3>MY TASK / TO-DO</h3><p>A task-list web app to add, view, and delete tasks with date and time details.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://veeraarun.github.io/My-Task-ToDo/" target="_blank" rel="noopener noreferrer">Live demo ↗</a><a href="https://github.com/Veeraarun/My-Task-ToDo" target="_blank" rel="noopener noreferrer">Source ↗</a></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="frontend" data-search="taco shop html css responsive website">
+          <div class="project-art art-taco"><span class="art-kicker">15 / FIRST WEB BUILDS</span><span class="art-word">TACO<span>!</span></span><span class="art-caption">HTML + CSS FOUNDATIONS</span></div>
+          <div class="project-info"><div class="project-topline"><span>HTML + CSS</span><span class="project-status">FOUNDATION PROJECT</span></div><h3>TACO SHOP</h3><p>A small website project built to practise semantic HTML, CSS styling, and page structure.</p><div class="tag-row"><span>HTML</span><span>CSS</span></div></div>
+        </article>
+
+        <article class="project-card project-item" data-category="experiments" data-search="frontend mentor challenges responsive frontend html css javascript">
+          <div class="project-art art-mentor"><span class="art-kicker">16 / CONTINUOUS PRACTICE</span><span class="mentor-mark">FM<span>+</span></span><span class="art-caption">DESIGN CHALLENGES · UI PRACTICE</span></div>
+          <div class="project-info"><div class="project-topline"><span>FRONTEND PRACTICE</span><span class="project-status">ONGOING</span></div><h3>FRONTEND MENTOR CHALLENGES</h3><p>A collection of interface-building challenges used to practise layout, responsive design, and frontend implementation.</p><div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><div class="project-links"><a href="https://github.com/Veeraarun/Frontend-Mentor-Challenges" target="_blank" rel="noopener noreferrer">Repository ↗</a></div></div>
+        </article>
+      </div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No matching projects.</h3><p>Try another search term or choose a different category.</p><button class="button button-ghost" id="resetFilters" type="button">Reset filters</button></div>
+    </section>
+
+    <section class="section-wrap note-section">
+      <p class="eyebrow">A NOTE ON THE PROCESS / 02</p><h2>Not every project is a <span class="accent">finished product.</span></h2><p>This archive includes shipped demos, prototypes, hackathon builds, concepts, and learning exercises. Each one represents a step in understanding how to design, build, and improve software. Where a public repository or demo is available, you'll find a direct link on the project card.</p>
+    </section>
+
+    <section class="contact-section section-wrap" id="contact">
+      <div><p class="eyebrow">HAVE SOMETHING IN MIND? / 03</p><h2>Let's build<br><span class="accent">something good.</span></h2><p class="contact-description">I'm open to software development opportunities, collaborations, and conversations about building useful technology.</p></div>
+      <div class="contact-card"><span class="contact-card-label">GET IN TOUCH</span><a href="mailto:veeraarun690@gmail.com">veeraarun690@gmail.com <span>↗</span></a><div class="social-links"><a href="https://www.linkedin.com/in/veera-arun-v" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/Veeraarun" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://veeraarun.github.io/Portfolio/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a></div></div>
     </section>
   </main>
-  <hr />
-
-  <footer>
-    <div class="footerContainer">
-      <div class="rights">
-        <p>2026 Veera. All rights reserved.</p>
-      </div>
-
-      <div class="socialLinks">
-        <button onclick="window.open('https://github.com/Veeraarun')"><img src="Icons/git.png"></button>
-        <button onclick="window.open('https://www.linkedin.com/in/veera-arun-v')"><img src="Icons/in.png"></button>
-        <button onclick="window.open('https://veeraarun.github.io/Portfolio/')"><img src="Icons/portfolio.png"></button>
-      </div>
-    </div>
-  </footer>
+  <footer class="site-footer section-wrap"><a class="brand" href="https://veeraarun.github.io/Portfolio/"><span class="brand-mark">V.</span><span>veera<span class="brand-muted">/work</span></span></a><p>Designed & built by Veera Arun V · <span id="year">2026</span></p><a class="back-top" href="#home">Back to top ↑</a></footer>
 </body>
-
 </html>

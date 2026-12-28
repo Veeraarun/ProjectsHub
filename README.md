@@ -1,74 +1,60 @@
-# ProjectsHub 🚀
+# ProjectsHub — Veera Arun V
 
-A personal project showcase website that organizes and presents my frontend, JavaScript, and other development projects in one place.
+A responsive project archive for exploring Veera's software builds, prototypes, hackathon work, and frontend learning projects.
 
-## 🌐 Live Demo
+## Live demo
 
-**[Open ProjectsHub](https://veeraarun.github.io/ProjectsHub/)**
+[Open ProjectsHub](https://veeraarun.github.io/ProjectsHub/)
 
-## ✨ Features
+## Design
 
-- Project portfolio grid.
-- Category-based project filtering.
-- "All" and category-specific views.
-- Animated project filtering.
-- Dynamic visible/total project count.
-- Keyboard support for filter controls.
-- Responsive project showcase.
-- Accessible `aria-selected` state for filter tabs.
-- Smooth scrolling support.
+ProjectsHub now follows the visual language of the [Veera developer portfolio](https://veeraarun.github.io/Portfolio/):
 
-## 🛠️ Tech Stack
+- Silver canvas, charcoal surfaces, and red accents.
+- Cinzel display headings, Crimson Text reading text, and DM Mono metadata.
+- Responsive project cards with custom CSS artwork.
+- Shared visual language across the portfolio and project archive.
+
+## Features
+
+- Search projects by title, description, or technology.
+- Filter by Full-stack, AI/Data, VR/Web3, Frontend, and Experiments.
+- Live visible/total project count.
+- Clear search and reset filters.
+- Responsive layout for mobile, tablet, and desktop.
+- Accessible labels, focus states, skip link, and live result announcements.
+- Direct repository, preview, and demo links where publicly available.
+- Reduced-motion support.
+
+## Project archive
+
+The page includes 16 projects and project collections: Vision-X, Shield-X, DISHA, EKOS, HabitFlow, MINIFY, HireX, VaultVerse, Vision-X Jain, Certificate Generator, ORCA, VinSync, Amazon Project JS, My Task / To-Do, Taco Shop, and Frontend Mentor Challenges.
+
+Some entries are concepts, prototypes, or learning exercises rather than finished products. Cards identify those statuses, and links are shown only where a public repository, demo, or preview is available.
+
+## Tech stack
 
 - HTML5
 - CSS3
-- JavaScript (Vanilla)
-- Responsive Web Design
-- CSS animations/transitions
+- Vanilla JavaScript
+- Google Fonts (Cinzel, Crimson Text, DM Mono)
 
-## 🏗️ How Filtering Works
+No build step or package installation is required.
 
-Each project is represented as a `.project-item` with a category stored in `data-category`.
-
-When a filter is selected:
-
-1. The active filter state is updated.
-2. Projects are compared against the selected category.
-3. Matching projects are shown.
-4. Non-matching projects receive the hiding animation and are removed from the visible grid.
-5. The project counter is recalculated.
-
-## 📁 Project Structure
-
-```text
-ProjectsHub/
-├── index.html              # Project showcase page
-├── script.js               # Filtering and UI interactions
-├── style.css               # Main styling
-├── Javascript Projects/    # JavaScript project collection
-├── Icons/                  # UI/project icons
-└── README.md
-```
-
-## 🚀 Run Locally
-
-No build tools are required.
+## Run locally
 
 ```bash
 git clone https://github.com/Veeraarun/ProjectsHub.git
 cd ProjectsHub
 ```
 
-Open `index.html` directly or use a local static server.
+Open `index.html` in a browser or use a local static server.
 
-## 🎯 Purpose
+## Author
 
-ProjectsHub acts as a central index for smaller projects and experiments, making it easier to explore my learning progression without searching through individual repositories.
+**Veera Arun V**
 
-## 📌 Status
-
-Personal portfolio/learning project. New projects can be added as the collection grows.
-
-## 👤 Author
-
-**Veeraarun V** — [GitHub](https://github.com/Veeraarun)
+- [GitHub](https://github.com/Veeraarun)
+- [Portfolio](https://veeraarun.github.io/Portfolio/)
+- [LinkedIn](https://www.linkedin.com/in/veera-arun-v)
+- Email: veeraarun690@gmail.com
