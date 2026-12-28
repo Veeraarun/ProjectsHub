@@ -1,114 +1,73 @@
-// Portfolio Hub - Project Filtering and Management
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("projects-grid");
+  const cards = Array.from(grid?.querySelectorAll(".project-item") || []);
+  const filters = Array.from(document.querySelectorAll(".filter-btn"));
+  const search = document.getElementById("projectSearch");
+  const count = document.getElementById("numOfProjects");
+  const clear = document.getElementById("clearSearch");
+  const empty = document.getElementById("emptyState");
+  const reset = document.getElementById("resetFilters");
+  const year = document.getElementById("year");
+  let activeFilter = "all";
 
-document.addEventListener('DOMContentLoaded', () => {
-  initializeFilters();
-  updateProjectCount();
-});
+  if (year) year.textContent = String(new Date().getFullYear());
 
-/**
- * Initialize filter button event listeners
- */
-function initializeFilters() {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const projectsGrid = document.getElementById('projects-grid');
+  const normalize = (value) => (value || "").trim().toLowerCase();
 
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => handleFilterChange(button, filterButtons, projectsGrid));
-    
-    // Keyboard support for tabs
-    button.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        handleFilterChange(button, filterButtons, projectsGrid);
-      }
+  function renderProjects() {
+    const term = normalize(search?.value);
+    let visible = 0;
+
+    cards.forEach((card) => {
+      const category = normalize(card.dataset.category);
+      const searchable = normalize(card.dataset.search + " " + card.textContent);
+      const matchesCategory = activeFilter === "all" || category === activeFilter;
+      const matchesSearch = !term || searchable.includes(term);
+      const show = matchesCategory && matchesSearch;
+      card.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (count) count.textContent = visible === cards.length
+      ? `Showing all ${cards.length} projects`
+      : `Showing ${visible} of ${cards.length} projects`;
+    if (empty) empty.hidden = visible !== 0;
+    if (grid) grid.hidden = visible === 0;
+    if (clear) clear.hidden = !term;
+  }
+
+  filters.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeFilter = normalize(button.dataset.filter) || "all";
+      filters.forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+      renderProjects();
     });
   });
-}
 
-/**
- * Handle filter button click and update project visibility
- * @param {Element} clickedButton - The clicked filter button
- * @param {NodeList} allButtons - All filter buttons
- * @param {Element} projectsGrid - The projects grid container
- */
-function handleFilterChange(clickedButton, allButtons, projectsGrid) {
-  const filter = (clickedButton.getAttribute('data-filter') || '').trim().toLowerCase();
-
-  // Update active button state
-  allButtons.forEach((btn) => {
-    btn.classList.remove('active');
-    btn.setAttribute('aria-selected', 'false');
-  });
-  
-  clickedButton.classList.add('active');
-  clickedButton.setAttribute('aria-selected', 'true');
-
-  // Filter projects
-  const projects = projectsGrid.querySelectorAll('.project-item');
-  projects.forEach((project) => {
-    const projectCategory = (project.getAttribute('data-category') || '').trim().toLowerCase();
-    const matches = filter === 'all' || projectCategory === filter;
-
-    if (matches) {
-      // Show project with animation
-      project.classList.remove('hiding');
-      setTimeout(() => {
-        project.style.display = 'block';
-      }, 0);
-    } else {
-      // Hide project with animation
-      project.classList.add('hiding');
-      setTimeout(() => {
-        project.style.display = 'none';
-      }, 320);
+  search?.addEventListener("input", renderProjects);
+  clear?.addEventListener("click", () => {
+    if (search) {
+      search.value = "";
+      search.focus();
     }
+    renderProjects();
   });
 
-  // Update project count after filtering
-  updateProjectCount();
-}
-
-/**
- * Update the project count display
- */
-function updateProjectCount() {
-  const projectsGrid = document.getElementById('projects-grid');
-  const projectCountElement = document.getElementById('numOfProjects');
-  
-  if (!projectsGrid || !projectCountElement) return;
-
-  const visibleProjects = Array.from(projectsGrid.querySelectorAll('.project-item')).filter(
-    (project) => project.style.display !== 'none'
-  );
-
-  const totalProjects = projectsGrid.querySelectorAll('.project-item').length;
-  const visibleCount = visibleProjects.length;
-
-  if (visibleCount === totalProjects) {
-    projectCountElement.textContent = `${visibleCount} Project${visibleCount !== 1 ? 's' : ''} Displayed`;
-  } else {
-    projectCountElement.textContent = `${visibleCount} of ${totalProjects} Project${totalProjects !== 1 ? 's' : ''} Shown`;
+  function resetFilters() {
+    activeFilter = "all";
+    if (search) search.value = "";
+    filters.forEach((button) => {
+      const selected = normalize(button.dataset.filter) === "all";
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    renderProjects();
   }
-}
 
-/**
- * Trap focus within interactive elements for better accessibility
- */
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Tab') {
-    const activeElement = document.activeElement;
-    
-    // Ensure tab navigation works properly with project buttons
-    if (activeElement && activeElement.classList.contains('project-btn')) {
-      // Tab navigation will continue naturally
-    }
-  }
+  reset?.addEventListener("click", resetFilters);
+  renderProjects();
 });
-
-// Smooth scroll behavior for accessibility
-if (!CSS.supports('scroll-behavior', 'smooth')) {
-  document.documentElement.style.scrollBehavior = 'auto';
-}
-
-// Log for debugging (remove in production)
-console.log('Portfolio Hub initialized successfully');
