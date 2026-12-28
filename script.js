@@ -32,7 +32,7 @@ function initializeFilters() {
  * @param {Element} projectsGrid - The projects grid container
  */
 function handleFilterChange(clickedButton, allButtons, projectsGrid) {
-  const filter = clickedButton.getAttribute('data-filter');
+  const filter = (clickedButton.getAttribute('data-filter') || '').trim().toLowerCase();
 
   // Update active button state
   allButtons.forEach((btn) => {
@@ -46,7 +46,7 @@ function handleFilterChange(clickedButton, allButtons, projectsGrid) {
   // Filter projects
   const projects = projectsGrid.querySelectorAll('.project-item');
   projects.forEach((project) => {
-    const projectCategory = project.getAttribute('data-category');
+    const projectCategory = (project.getAttribute('data-category') || '').trim().toLowerCase();
     const matches = filter === 'all' || projectCategory === filter;
 
     if (matches) {
